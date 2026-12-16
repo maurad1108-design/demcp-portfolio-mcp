@@ -6,7 +6,7 @@ des signaux de stratégie (DCA, swap) selon des règles configurables.
 Nécessite les URLs des autres MCP en variables d'environnement :
   HOURLY_PRICES_URL  (ex. https://demcp-hourly-prices.onrender.com/mcp)
   ONCHAIN_URL        (ex. https://demcp-onchain-mcp.onrender.com/mcp)
-  CRYPTO_NEWS_URL    (ex. https://demcp-crypto-news.onrender.com/mcp)
+  NEWS_URL (ou CRYPTO_NEWS_URL)  (ex. https://demcp-crypto-news.onrender.com/mcp)
 """
 import json
 import os
@@ -21,7 +21,7 @@ mcp = FastMCP("portfolio-mcp", host="0.0.0.0", port=PORT)
 
 HOURLY_URL = os.environ.get("HOURLY_PRICES_URL", "")
 ONCHAIN_URL = os.environ.get("ONCHAIN_URL", "")
-NEWS_URL = os.environ.get("CRYPTO_NEWS_URL", "")
+NEWS_URL = os.environ.get("NEWS_URL") or os.environ.get("CRYPTO_NEWS_URL", "")
 
 # Portefeuille de l'utilisateur : symbole -> {amount, avg_price}
 # Modifiable via env PORTFOLIO_JSON ou valeurs par défaut.
